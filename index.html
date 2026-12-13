@@ -259,6 +259,9 @@
     .events{grid-template-columns:1fr 1fr}
     .gallery{grid-template-columns:repeat(3,1fr)}
   }
+  @media(min-width:768px){
+    #hero .bgimg,#closing .bgimg{background-color:transparent;background-size:auto 95%;background-repeat:no-repeat;background-position:center bottom;transform-origin:center bottom;-webkit-mask-image:radial-gradient(ellipse 42% 94% at 50% 58%,black 52%,transparent 100%);mask-image:radial-gradient(ellipse 42% 94% at 50% 58%,black 52%,transparent 100%)}
+  }
   @media(max-width:679px){
     #couple{padding-inline:16px}
     .couple{gap:6px}
@@ -804,12 +807,12 @@ addEventListener("scroll", () => {
     bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     if (y < h * 1.2) {
       const p = Math.min(1, y / h);
-      heroBg.style.backgroundPosition = `center calc(75% + ${y * 0.14}px)`;
+      if (innerWidth < 768) heroBg.style.backgroundPosition = `center calc(75% + ${y * 0.14}px)`;
       heroWrap.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
       heroWrap.style.opacity = String(Math.max(0, 1 - p * 1.15));
     }
     const cr = $("#closing").getBoundingClientRect();
-    if (cr.top < h && cr.bottom > 0) closeBg.style.backgroundPosition = `center calc(75% + ${cr.top * 0.08}px)`;
+    if (innerWidth < 768 && cr.top < h && cr.bottom > 0) closeBg.style.backgroundPosition = `center calc(75% + ${cr.top * 0.08}px)`;
   });
 }, { passive: true });
 </script>
