@@ -207,6 +207,8 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   #nowPlaying{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-80px);background:rgba(42,6,16,.9);color:var(--gold-light);border:1px solid rgba(212,175,106,.5);padding:8px 18px;border-radius:999px;font-size:.72rem;z-index:95;transition:.6s;pointer-events:none;white-space:nowrap}
   #nowPlaying.show{transform:translateX(-50%) translateY(0)}
+  #musicHint{position:fixed;bottom:76px;right:14px;background:rgba(42,6,16,.95);color:var(--gold-light);border:1px solid rgba(212,175,106,.6);padding:7px 14px;border-radius:999px;font-size:.72rem;z-index:92;pointer-events:none;opacity:0;transform:translateY(8px);transition:.5s;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  #musicHint.show{opacity:1;transform:translateY(0)}
 
   #toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--wine-700);color:var(--gold-light);border:1px solid var(--gold);padding:10px 20px;border-radius:999px;font-size:.82rem;opacity:0;transition:.4s;z-index:300;pointer-events:none}
   #toast.show{opacity:1}
@@ -443,7 +445,8 @@
   <a href="#rsvp" title="Ucapan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.4A8 8 0 1121 12z"/></svg></a>
 </nav>
 <audio id="music" src="musik/kita-lewati-berdua.mp3" loop preload="metadata"></audio>
-<button id="musicBtn" title="Putar / Jeda musik"></button>
+<button id="musicBtn" title="Putar / Matikan musik" aria-label="Putar atau matikan musik"></button>
+<div id="musicHint">Ketuk untuk matikan musik ↓</div>
 <div id="nowPlaying"></div>
 <div id="lightbox"><img alt="" /></div>
 <div id="toast"></div>
@@ -684,12 +687,15 @@ let shownTitle = false;
 function showTitle(){
   if (shownTitle) return; shownTitle = true;
   const np = $("#nowPlaying"); np.textContent = "♪  " + DATA.judulLagu; np.classList.add("show");
-  setTimeout(() => np.classList.remove("show"), 4500);
+  const mh = $("#musicHint"); mh.classList.add("show");
+  setTimeout(() => { np.classList.remove("show"); mh.classList.remove("show"); }, 5000);
 }
 function playMusic(){ const p = music.play(); if (p && p.catch) p.catch(() => {}); }
 musicBtn.onclick = e => {
   e.stopPropagation();
-  if (music.paused) playMusic(); else music.pause();
+  $("#musicHint").classList.remove("show");
+  if (music.paused) { playMusic(); toast("Musik diputar ♫"); }
+  else { music.pause(); toast("Musik dimatikan"); }
 };
 music.onplay = music.onpause = updateBtn;
 music.onplaying = showTitle;
